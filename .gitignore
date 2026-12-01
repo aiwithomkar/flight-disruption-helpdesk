@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.hidevs*
+.DS_Store
+
+.eval_artifacts/
+
+.eval-run*.log
+.flight-qdrant/
+
+node_modules/
+frontend/dist/

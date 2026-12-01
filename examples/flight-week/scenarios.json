@@ -1,0 +1,82 @@
+[
+  {
+    "session": "trip-a",
+    "audience": "traveler",
+    "as_of": "2027-01-12T06:45:00+05:30",
+    "question": "I bought an economy ticket on 8 January for CedarJet CJ411 from Delhi to Mumbai today. Can I move it to the 13th without the change fee?",
+    "expected_source": "cedar-fog-v1",
+    "example_answer": "Yes. The travel desk can move you to 13 January without a change fee, but you pay any increase in fare."
+  },
+  {
+    "session": "trip-a",
+    "audience": "traveler",
+    "as_of": "2027-01-12T07:05:00+05:30",
+    "question": "What about the 14th instead?",
+    "expected_source": "cedar-fog-v2",
+    "example_answer": "Yes. The revised notice covers 14 January too. The change fee is waived, and any increase in fare is payable."
+  },
+  {
+    "session": "trip-a",
+    "audience": "traveler",
+    "as_of": "2027-01-12T07:06:00+05:30",
+    "question": "Are there two seats available on the 14th?",
+    "expected_source": "none",
+    "example_answer": "The notes do not show seat availability for 14 January."
+  },
+  {
+    "session": "trip-b",
+    "audience": "traveler",
+    "as_of": "2027-01-12T06:15:00+05:30",
+    "question": "What was the last reported status of my Marigold MG207 flight from Delhi to Mumbai today?",
+    "expected_source": "marigold-ops-0112",
+    "example_answer": "The 06:00 IST update on 12 January showed MG207 as cancelled."
+  },
+  {
+    "session": "trip-b",
+    "audience": "traveler",
+    "as_of": "2027-01-12T06:16:00+05:30",
+    "question": "It was booked through my agency. How do I get my money back?",
+    "expected_source": "marigold-cancel",
+    "example_answer": "Ask the agency that issued your ticket to request a refund to the original payment method."
+  },
+  {
+    "session": "desk-b",
+    "audience": "desk",
+    "as_of": "2027-01-12T06:20:00+05:30",
+    "question": "I handle an agency-issued MG207 ticket for today's cancelled Delhi to Mumbai flight. What should I do before sending it to ticketing?",
+    "expected_source": "marigold-desk",
+    "example_answer": "Verify the cancellation in the booking record and record whether the traveler wants a refund or rebooking. Then send the request to ticketing."
+  },
+  {
+    "session": "trip-c",
+    "audience": "traveler",
+    "as_of": "2027-01-16T06:30:00+05:30",
+    "question": "Kaveri cancelled my agency-booked KW615 from Delhi today. Will they move me to a different airline on the same ticket?",
+    "expected_source": "kaveri-cancel",
+    "example_answer": "Travel on a different airline requires a separate purchase. Your issuing desk can request a refund of the cancelled ticket."
+  },
+  {
+    "session": "trip-d",
+    "audience": "traveler",
+    "as_of": "2027-01-15T07:10:00+05:30",
+    "question": "How late was CedarJet CJ411 from Delhi in this morning’s update?",
+    "expected_source": "cedar-ops-0115",
+    "example_answer": "At 06:00 IST on 15 January the estimated departure was 07:55, 35 minutes after the scheduled 07:20 departure."
+  },
+  {
+    "session": "trip-e",
+    "audience": "traveler",
+    "as_of": "2027-01-17T07:05:00+05:30",
+    "question": "What about the 14th instead?",
+    "expected_source": "none",
+    "example_answer": "Which airline, original travel date and ticket are you asking about?"
+  },
+  {
+    "session": "trip-f",
+    "audience": "traveler",
+    "as_of": "2027-01-12T07:10:00+05:30",
+    "question": "I am flying Marigold economy from Delhi on 13 January and want to move voluntarily. Can I apply CedarJet's fog waiver to my ticket?",
+    "expected_source": "marigold-standard",
+    "example_answer": "Marigold’s standard change fee is ₹2,000 plus any fare increase unless a Marigold waiver applies. The supplied notes show no such waiver for your trip."
+  }
+]

@@ -1,0 +1,43 @@
+ps_id: qdrant-helpdesk-agent
+entry:
+  type: python
+  class: agent:Helpdesk
+  method: run
+  arguments: {docs.notes: notes, question.text: text}
+input:
+  schema:
+    type: object
+    required: [notes, text]
+    properties: {notes: {type: string}, text: {type: string}}
+  mapping: {docs.notes: notes, question.text: text}
+output:
+  schema:
+    type: object
+    required: [status, answer, source, tool_trace]
+    properties:
+      status: {type: string, enum: [complete, failed]}
+      answer: {type: string}
+      source: {type: string}
+      tool_trace: {type: array}
+  mapping: {report.text: '$.answer', answer.source: '$.source', run.status: '$.status'}
+  tool_trace: '$.tool_trace'
+normalizers: {}
+tools:
+  - capability: qdrant.upsert
+    function: retrieval:qdrant_upsert
+    arguments: {docs.notes: notes}
+  - capability: qdrant.search
+    function: retrieval:qdrant_search
+    arguments: {question.text: query}
+requirements:
+  frameworks:
+    - {name: langchain, import: langchain_openai, call: llm.invoke}
+  llm:
+    provider: openai
+    model: gpt-4.1-mini
+    import: langchain_openai
+    call: llm.invoke
+  vector_store:
+    name: qdrant
+    import: qdrant_client
+    call: qdrant_client.QdrantClient.query_points
